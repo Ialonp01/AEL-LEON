@@ -1,0 +1,19 @@
+services:
+  base-datos:
+    image: mysql:8.4
+    container_name: aeal-bd
+    environment:
+      MYSQL_DATABASE: ${AEAL_BD_NOMBRE}
+      MYSQL_USER: ${AEAL_BD_USUARIO}
+      MYSQL_PASSWORD: ${AEAL_BD_CONTRASENA}
+      MYSQL_ROOT_PASSWORD: ${AEAL_BD_CONTRASENA_ROOT}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_spanish_ci
+    ports:
+      # Solo accesible desde este ordenador. Se usa el 3307 por si ya hay
+      # otro MySQL instalado ocupando el 3306.
+      - "127.0.0.1:${AEAL_BD_PUERTO}:3306"
+    volumes:
+      - datos-aeal:/var/lib/mysql
+
+volumes:
+  datos-aeal:

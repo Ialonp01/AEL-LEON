@@ -1,0 +1,41 @@
+# Registro de cambios respecto al diseño inicial
+
+Recoge cada diferencia entre los documentos iniciales (especificación IEEE 830,
+casos de uso, diagramas de secuencia y diagrama de clases) y la aplicación.
+
+**Estado del código:** *Pendiente* (decidido, sin programar) o *Hecho*.
+**Documento:** indica si el documento original ya se ha corregido.
+
+## Cambios de diseño
+
+| Nº | Fecha | Documento original | Qué decía | Qué se hace ahora | Motivo | Código | Documento |
+|---|---|---|---|---|---|---|---|
+| C01 | 27/12/2026 | IEEE 3.1.2 y 3.1.4 | La aplicación y la base de datos van en contenedores | Solo la base de datos va en Docker; la aplicación se ejecuta en el ordenador | Una interfaz de escritorio dentro de un contenedor necesita configuración gráfica adicional en cada equipo | Hecho | Sin corregir |
+| C02 | 27/12/2026 | Diagrama de clases | `Evento` tiene `numero` e `informacion` | Se añaden `titulo`, `descripcion`, `fechaInicio` y `fechaFin`, en lugar de `informacion` | Una agenda necesita fechas para ordenar y mostrar los eventos | Pendiente | Sin corregir |
+| C03 | 27/12/2026 | Diagrama de clases | No aparecen vistas ni controladores | Se añaden los paquetes `vista` y `controlador` | El enunciado exige el patrón MVC | Pendiente | Sin corregir |
+| C04 | 27/12/2026 | Diagrama de clases | `Usuario`, `Profesor` y `Administrador` dependen de los gestores | Son los controladores quienes llaman a los gestores | En MVC el modelo no debe conocer a las capas superiores | Pendiente | Sin corregir |
+| C05 | 27/12/2026 | Diagrama de clases | Solo `Profesor` crea eventos académicos y califica | También puede hacerlo `Administrador` | Lo exige REQ05 | Pendiente | Sin corregir |
+| C06 | 27/12/2026 | Diagrama de clases | No existe `Asignatura` | Se añade `Asignatura`, asociada a los eventos académicos | Organiza los eventos y asegura el mínimo de tres tablas relacionadas | Pendiente | Sin corregir |
+| C07 | 27/12/2026 | Diagrama de clases | `Calificacion.valor` es `String` | Pasa a ser numérico, de 0 a 10 | Permite validar la nota y calcular medias | Pendiente | Sin corregir |
+| C08 | 27/12/2026 | Diagrama de clases | Atributos `publico` y `privado` | Se eliminan | La subclase del evento ya indica si es público o privado | Pendiente | Sin corregir |
+| C09 | 27/12/2026 | Diagrama de clases | `Agenda` y `Evento` tienen relación 1 a 0..* | Pasa a ser de muchos a muchos | Un evento público aparece en la agenda de todos los usuarios | Pendiente | Sin corregir |
+| C10 | 27/12/2026 | Casos de uso y diagrama de clases | No se contempla modificar ni eliminar eventos | Se añaden UC7 (modificar) y UC8 (eliminar) | El enunciado exige modificación y baja | Pendiente | Sin corregir |
+| C11 | 27/12/2026 | Diagrama de clases | `eliminarUsuario()` sin detallar el tipo de borrado | Usuarios y eventos se desactivan, no se borran | El enunciado valora el borrado lógico y así no se pierden las notas | Pendiente | Sin corregir |
+| C12 | 27/12/2026 | Diagrama de clases | `contraseña: String` | Se guarda solo el resumen BCrypt, como `contrasenaHash` | Seguridad: la contraseña nunca queda legible en la base de datos | Pendiente | Sin corregir |
+| C13 | 27/12/2026 | Diagrama de secuencia UC5 | El usuario solo selecciona el evento | Elige evento y alumno, e introduce la nota | La nota es distinta para cada alumno | Pendiente | Sin corregir |
+
+## Erratas de los documentos
+
+No afectan al código.
+
+| Documento | Errata | Corrección |
+|---|---|---|
+| Casos de uso | Se cita RF05 al hablar de permisos | Los permisos están en REQ05; RF05 es el formato `nombre_rol` |
+| Casos de uso | Los pasos de UC3 a UC6 se numeran del 5 al 23 | Cada caso de uso empieza en 1 |
+| IEEE, introducción | Se cita el estándar "380 1998" | Es el IEEE 830-1998 |
+| Diagrama de clases | `obtenerEventosVisbles` | `obtenerEventosVisibles` |
+| Diagrama de clases | `actualizarEvento()` sin visibilidad | `+actualizarEvento()` |
+| Diagrama de clases | "solicita eventos" en la flecha a `GestorAutenticacion` | Corresponde a la flecha de `Agenda` a `GestorEventos` |
+| Diagrama de secuencia UC3 | "Confirma creación de elemento público" | "Confirma creación de evento público" |
+| Diagrama de secuencia UC4 | No se introducen los datos del evento | Añadir "e introduce datos" |
+| Diagrama de secuencia UC6 | "Confirma asignación de administración" | "Confirma operación" |

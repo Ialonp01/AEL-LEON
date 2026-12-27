@@ -1,0 +1,23 @@
+# Compilación
+target/
+
+# Configuración local con contraseñas
+.env
+
+# Ficheros generados por la aplicación
+logs/
+
+# Entornos de desarrollo
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Temporales de Word
+~$*
