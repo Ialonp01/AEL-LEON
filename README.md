@@ -38,7 +38,7 @@ dentro de `es.unileon.aeal`:
 ## Estado
 
 - [x] Estructura del proyecto
-- [ ] Base de datos
+- [x] Base de datos
 - [ ] UC1. Iniciar sesión
 - [ ] UC2. Consultar agenda
 - [ ] UC3. Crear evento académico
