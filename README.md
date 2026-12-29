@@ -22,6 +22,21 @@ Hace falta tener instalados un JDK 17 o superior, Maven y Docker Desktop.
 
 Para parar la base de datos sin perder los datos: `docker compose down`
 
+### Datos de ejemplo
+
+La primera vez que se crea la base de datos se cargan los scripts de `sql/`.
+Para volver a los datos de ejemplo, **borrando todo lo demás**:
+`docker compose down -v` y después `docker compose up -d`.
+
+| Usuario | Rol |
+|---|---|
+| `admin` | Administrador |
+| `marta`, `javier` | Profesor |
+| `lucia`, `carlos`, `elena` | Alumno |
+
+Todos usan la contraseña `leon2026`. Son cuentas ficticias, solo para pruebas.
+
+
 ## Arquitectura
 
 La aplicación sigue el patrón Modelo-Vista-Controlador. Paquetes previstos
@@ -39,7 +54,7 @@ dentro de `es.unileon.aeal`:
 
 - [x] Estructura del proyecto
 - [x] Base de datos
-- [ ] UC1. Iniciar sesión
+- [x] UC1. Iniciar sesión
 - [ ] UC2. Consultar agenda
 - [ ] UC3. Crear evento académico
 - [ ] UC4. Crear evento personal extracurricular

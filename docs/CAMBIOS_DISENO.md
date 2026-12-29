@@ -26,6 +26,9 @@ casos de uso, diagramas de secuencia y diagrama de clases) y la aplicación.
 | C14 | 28/12/2026 | Diagrama de clases | `Agenda` es una clase relacionada con `Evento` | `Agenda` no tiene tabla ni aparece en el modelo de dominio | No guarda datos propios: se calcula consultando los eventos visibles para cada usuario | En la base de datos | Sin corregir |
 | C15 | 28/12/2026 | Diagrama de clases | `EventoAcadémico` y `EventoExtracurricular` heredan de `Evento`, sin indicar cómo se guardan | Una sola tabla `evento` con una columna `tipo` | Comparten casi todos los atributos y la agenda los lee juntos con una única consulta | En la base de datos | No necesita corrección |
 | C16 | 28/12/2026 | Diagrama de clases | `rol` es un atributo de `Usuario` | Los roles están en una tabla `rol` relacionada con `usuario` | Evita repetir texto y errores al escribir el rol | En la base de datos | Sin corregir |
+| C17 | 29/12/2026 | Diagrama de clases | `Evento` tiene `obtenerInformacion()` y `consultar()`, y `EventoExtracurricular`, `comprobarPropietario()` | Se sustituyen por métodos `get` y por `esVisiblePara(usuario)`, que cada subclase resuelve a su manera | La agenda trata igual todos los eventos, sin preguntar de qué tipo son (polimorfismo) | Hecho | Sin corregir |
+| C18 | 29/12/2026 | Diagrama de clases | `Usuario` y sus subclases tienen las acciones (`iniciarSesion()`, `crearEventoAcadémico()`...) | Solo indican sus permisos: `puedeGestionarEventosAcademicos()` y `puedeGestionarUsuarios()` | Las acciones corresponden a los gestores; es consecuencia de C04 | Hecho | Sin corregir |
+| C19 | 29/12/2026 | Diagrama de clases | `EventoAcadémico`, `Calificación`, `contraseña` | En el código, `EventoAcademico`, `Calificacion`, `contrasenaHash` | Las tildes y la ñ en nombres de ficheros y clases dan problemas entre sistemas | Hecho | No necesita corrección |
 
 ## Erratas de los documentos
 
