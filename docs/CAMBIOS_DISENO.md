@@ -29,6 +29,7 @@ casos de uso, diagramas de secuencia y diagrama de clases) y la aplicación.
 | C17 | 29/12/2026 | Diagrama de clases | `Evento` tiene `obtenerInformacion()` y `consultar()`, y `EventoExtracurricular`, `comprobarPropietario()` | Se sustituyen por métodos `get` y por `esVisiblePara(usuario)`, que cada subclase resuelve a su manera | La agenda trata igual todos los eventos, sin preguntar de qué tipo son (polimorfismo) | Hecho | Sin corregir |
 | C18 | 29/12/2026 | Diagrama de clases | `Usuario` y sus subclases tienen las acciones (`iniciarSesion()`, `crearEventoAcadémico()`...) | Solo indican sus permisos: `puedeGestionarEventosAcademicos()` y `puedeGestionarUsuarios()` | Las acciones corresponden a los gestores; es consecuencia de C04 | Hecho | Sin corregir |
 | C19 | 29/12/2026 | Diagrama de clases | `EventoAcadémico`, `Calificación`, `contraseña` | En el código, `EventoAcademico`, `Calificacion`, `contrasenaHash` | Las tildes y la ñ en nombres de ficheros y clases dan problemas entre sistemas | Hecho | No necesita corrección |
+| C20 | 30/12/2026 | Diagrama de clases | Una sola clase `RepositorioSQL` para usuarios y eventos | Un repositorio por tema, empezando por `RepositorioUsuarios`; `eliminarUsuario()` pasa a llamarse `darDeBaja()` | Una única clase con todo el SQL sería muy larga; así cada una tiene una sola responsabilidad | En curso | Sin corregir |
 
 ## Erratas de los documentos
 

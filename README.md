@@ -22,6 +22,9 @@ Hace falta tener instalados un JDK 17 o superior, Maven y Docker Desktop.
 
 Para parar la base de datos sin perder los datos: `docker compose down`
 
+Para ejecutar las pruebas: `mvn test`. Las que usan la base de datos se omiten si
+Docker no está en marcha.
+
 ### Datos de ejemplo
 
 La primera vez que se crea la base de datos se cargan los scripts de `sql/`.
@@ -55,7 +58,7 @@ dentro de `es.unileon.aeal`:
 - [x] Estructura del proyecto
 - [x] Base de datos
 - [x] UC1. Iniciar sesión
-- [ ] UC2. Consultar agenda
+- [x] UC2. Consultar agenda
 - [ ] UC3. Crear evento académico
 - [ ] UC4. Crear evento personal extracurricular
 - [ ] UC5. Asignar calificación a evento académico
