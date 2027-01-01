@@ -30,6 +30,8 @@ casos de uso, diagramas de secuencia y diagrama de clases) y la aplicación.
 | C18 | 29/12/2026 | Diagrama de clases | `Usuario` y sus subclases tienen las acciones (`iniciarSesion()`, `crearEventoAcadémico()`...) | Solo indican sus permisos: `puedeGestionarEventosAcademicos()` y `puedeGestionarUsuarios()` | Las acciones corresponden a los gestores; es consecuencia de C04 | Hecho | Sin corregir |
 | C19 | 29/12/2026 | Diagrama de clases | `EventoAcadémico`, `Calificación`, `contraseña` | En el código, `EventoAcademico`, `Calificacion`, `contrasenaHash` | Las tildes y la ñ en nombres de ficheros y clases dan problemas entre sistemas | Hecho | No necesita corrección |
 | C20 | 30/12/2026 | Diagrama de clases | Una sola clase `RepositorioSQL` para usuarios y eventos | Un repositorio por tema, empezando por `RepositorioUsuarios`; `eliminarUsuario()` pasa a llamarse `darDeBaja()` | Una única clase con todo el SQL sería muy larga; así cada una tiene una sola responsabilidad | En curso | Sin corregir |
+| C21 | 01/01/2027 | Caso de uso UC1 | No especifica el texto del aviso cuando falla el acceso | Siempre "Usuario o contraseña incorrectos.", sin decir cuál de los dos falla; el motivo exacto solo va al fichero de fallos (RNF01) | Decir que el usuario no existe ayudaría a averiguar qué cuentas hay | Hecho | Sin corregir |
+| C22 | 01/01/2027 | Casos de uso | No se contempla cerrar sesión | La ventana principal tiene un botón "Cerrar sesión" | Permite cambiar de usuario sin cerrar la aplicación | Hecho | Sin corregir |
 
 ## Erratas de los documentos
 
