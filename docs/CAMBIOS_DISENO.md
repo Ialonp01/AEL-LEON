@@ -3,7 +3,8 @@
 Recoge cada diferencia entre los documentos iniciales (especificación IEEE 830,
 casos de uso, diagramas de secuencia y diagrama de clases) y la aplicación.
 
-**Estado del código:** *Pendiente* (decidido, sin programar) o *Hecho*.
+**Estado del código:** *Pendiente* (decidido, sin programar), *En la
+base de datos* (hecho en las tablas, falta en Java), *En curso* o *Hecho*.
 **Documento:** indica si el documento original ya se ha corregido.
 
 ## Cambios de diseño
@@ -12,8 +13,8 @@ casos de uso, diagramas de secuencia y diagrama de clases) y la aplicación.
 |---|---|---|---|---|---|---|---|
 | C01 | 27/12/2026 | IEEE 3.1.2 y 3.1.4 | La aplicación y la base de datos van en contenedores | Solo la base de datos va en Docker; la aplicación se ejecuta en el ordenador | Una interfaz de escritorio dentro de un contenedor necesita configuración gráfica adicional en cada equipo | Hecho | Sin corregir |
 | C02 | 27/12/2026 | Diagrama de clases | `Evento` tiene `numero` e `informacion` | Se añaden `titulo`, `descripcion`, `fechaInicio` y `fechaFin`, en lugar de `informacion` | Una agenda necesita fechas para ordenar y mostrar los eventos | Hecho | Sin corregir |
-| C03 | 27/12/2026 | Diagrama de clases | No aparecen vistas ni controladores | Se añaden los paquetes `vista` y `controlador` | El enunciado exige el patrón MVC | Pendiente | Sin corregir |
-| C04 | 27/12/2026 | Diagrama de clases | `Usuario`, `Profesor` y `Administrador` dependen de los gestores | Son los controladores quienes llaman a los gestores | En MVC el modelo no debe conocer a las capas superiores | Pendiente | Sin corregir |
+| C03 | 27/12/2026 | Diagrama de clases | No aparecen vistas ni controladores | Se añaden los paquetes `vista` y `controlador` | El enunciado exige el patrón MVC | En curso | Sin corregir |
+| C04 | 27/12/2026 | Diagrama de clases | `Usuario`, `Profesor` y `Administrador` dependen de los gestores | Son los controladores quienes llaman a los gestores | En MVC el modelo no debe conocer a las capas superiores | En curso | Sin corregir |
 | C05 | 27/12/2026 | Diagrama de clases | Solo `Profesor` crea eventos académicos y califica | También puede hacerlo `Administrador` | Lo exige REQ05 | Pendiente | Sin corregir |
 | C06 | 27/12/2026 | Diagrama de clases | No existe `Asignatura` | Se añade `Asignatura`, asociada a los eventos académicos | Organiza los eventos y asegura el mínimo de tres tablas relacionadas | Hecho | Sin corregir |
 | C07 | 27/12/2026 | Diagrama de clases | `Calificacion.valor` es `String` | Pasa a ser numérico, de 0 a 10 | Permite validar la nota y calcular medias | Hecho | Sin corregir |

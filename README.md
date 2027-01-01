@@ -58,7 +58,7 @@ dentro de `es.unileon.aeal`:
 - [x] Estructura del proyecto
 - [x] Base de datos
 - [x] UC1. Iniciar sesión
-- [x] UC2. Consultar agenda
+- [ ] UC2. Consultar agenda
 - [ ] UC3. Crear evento académico
 - [ ] UC4. Crear evento personal extracurricular
 - [ ] UC5. Asignar calificación a evento académico
@@ -70,3 +70,5 @@ dentro de `es.unileon.aeal`:
 
 Las diferencias entre los documentos iniciales y lo implementado se recogen en
 [docs/CAMBIOS_DISENO.md](docs/CAMBIOS_DISENO.md).
+- [Modelo de dominio](docs/Diagramas/modelo_dominio.pdf)
+- [Secuencia de diseño de UC1](docs/Diagramas/diseño_uc1_iniciar_sesion.pdf)
